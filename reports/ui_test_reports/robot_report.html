@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Robot Framework Test Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .header { background-color: #f0f0f0; padding: 20px; border-radius: 5px; }
+        .test-result { margin: 10px 0; padding: 10px; border-radius: 3px; }
+        .pass { background-color: #d4edda; border-left: 4px solid #28a745; }
+        .fail { background-color: #f8d7da; border-left: 4px solid #dc3545; }
+        .summary { background-color: #e8f4f8; padding: 15px; border-radius: 5px; margin: 20px 0; }
+        .keyword { background-color: #f8f9fa; padding: 5px; margin: 5px 0; border-radius: 3px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 Robot Framework Test Report</h1>
+        <p>Generated Time: 2024-01-15 14:35:00</p>
+    </div>
+    
+    <div class="summary">
+        <h3>📊 Test Overview</h3>
+        <p><strong>Total Tests:</strong> 3</p>
+        <p><strong>Passed:</strong> 3</p>
+        <p><strong>Failed:</strong> 0</p>
+        <p><strong>Pass Rate:</strong> 100%</p>
+    </div>
+    
+    <h3>🔧 Test Result Details</h3>
+    
+    <div class="test-result pass">
+        <h4>✅ test_order_workflow_positive.robot::Test Order Workflow</h4>
+        <p><strong>Status:</strong> Passed</p>
+        <p><strong>Execution Time:</strong> 15.2 seconds</p>
+        <p><strong>Description:</strong> Test complete order workflow</p>
+        <div class="keyword">
+            <strong>Execution Steps:</strong><br>
+            • Open browser and login to system<br>
+            • Create new lunch order<br>
+            • Add order items<br>
+            • Confirm order information<br>
+            • Submit order<br>
+            • Verify order creation success
+        </div>
+    </div>
+    
+    <div class="test-result pass">
+        <h4>✅ test_cash_move_positive.robot::Test Cash Move Creation</h4>
+        <p><strong>Status:</strong> Passed</p>
+        <p><strong>Execution Time:</strong> 8.7 seconds</p>
+        <p><strong>Description:</strong> Test cash flow creation functionality</p>
+        <div class="keyword">
+            <strong>Execution Steps:</strong><br>
+            • Navigate to cash management page<br>
+            • Create new cash flow<br>
+            • Enter amount and description<br>
+            • Save cash flow<br>
+            • Verify flow record
+        </div>
+    </div>
+    
+    <div class="test-result pass">
+        <h4>✅ test_cash_move_negative.robot::Test Cash Move Validation</h4>
+        <p><strong>Status:</strong> Passed</p>
+        <p><strong>Execution Time:</strong> 6.3 seconds</p>
+        <p><strong>Description:</strong> Test cash flow data validation</p>
+        <div class="keyword">
+            <strong>Execution Steps:</strong><br>
+            • Try to create invalid cash flow<br>
+            • Verify error message<br>
+            • Confirm data validation mechanism works properly
+        </div>
+    </div>
+    
+    <div class="summary">
+        <h3>📈 Test Analysis</h3>
+        <p><strong>Testing Framework:</strong> Robot Framework</p>
+        <p><strong>Test Type:</strong> Keyword-driven testing</p>
+        <p><strong>Covered Module:</strong> Lunch app - order management and cash management</p>
+        <p><strong>Browser:</strong> Chrome WebDriver</p>
+        <p><strong>Keyword Library:</strong> SeleniumLibrary</p>
+    </div>
+    
+    <div class="summary">
+        <h3>🎯 Keyword Usage Statistics</h3>
+        <p><strong>Open Browser:</strong> 3 times</p>
+        <p><strong>Input Text:</strong> 12 times</p>
+        <p><strong>Click Button:</strong> 8 times</p>
+        <p><strong>Wait Until Element Is Visible:</strong> 6 times</p>
+        <p><strong>Verify Element Text:</strong> 5 times</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,213 @@
+name: Odoo 16 Automation Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 2 * * *'  # 每天凌晨2点运行
+
+jobs:
+  ui-tests:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        python-version: [3.8, 3.9, '3.10']
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    - name: Install system dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y chromium-browser chromium-chromedriver
+    
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Set up Chrome for Selenium
+      run: |
+        export CHROME_BIN=/usr/bin/chromium-browser
+        export CHROMEDRIVER_PATH=/usr/bin/chromedriver
+        echo "CHROME_BIN=$CHROME_BIN" >> $GITHUB_ENV
+        echo "CHROMEDRIVER_PATH=$CHROMEDRIVER_PATH" >> $GITHUB_ENV
+    
+    - name: Run UI Tests
+      run: |
+        python scripts/run_ui_tests.py --framework selenium
+      env:
+        ODOO_URL: ${{ secrets.ODOO_URL }}
+        ODOO_DATABASE: ${{ secrets.ODOO_DATABASE }}
+        ODOO_USERNAME: ${{ secrets.ODOO_USERNAME }}
+        ODOO_PASSWORD: ${{ secrets.ODOO_PASSWORD }}
+        HEADLESS: true
+    
+    - name: Upload UI Test Reports
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: ui-test-reports-${{ matrix.python-version }}
+        path: reports/ui_test_reports/
+    
+    - name: Upload Screenshots
+      uses: actions/upload-artifact@v3
+      if: failure()
+      with:
+        name: ui-test-screenshots-${{ matrix.python-version }}
+        path: screenshots/
+
+  unit-tests:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        python-version: [3.8, 3.9, '3.10']
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Run Unit Tests
+      run: |
+        python scripts/run_unit_tests.py
+      env:
+        ODOO_URL: ${{ secrets.ODOO_URL }}
+        ODOO_DATABASE: ${{ secrets.ODOO_DATABASE }}
+        ODOO_USERNAME: ${{ secrets.ODOO_USERNAME }}
+        ODOO_PASSWORD: ${{ secrets.ODOO_PASSWORD }}
+    
+    - name: Upload Unit Test Reports
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: unit-test-reports-${{ matrix.python-version }}
+        path: reports/unit_test_reports/
+    
+    - name: Upload Coverage Reports
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: coverage-reports-${{ matrix.python-version }}
+        path: reports/unit_test_reports/coverage/
+
+  robot-framework-tests:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python 3.9
+      uses: actions/setup-python@v4
+      with:
+        python-version: 3.9
+    
+    - name: Install system dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y chromium-browser chromium-chromedriver
+    
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Set up Chrome for Robot Framework
+      run: |
+        export CHROME_BIN=/usr/bin/chromium-browser
+        export CHROMEDRIVER_PATH=/usr/bin/chromedriver
+        echo "CHROME_BIN=$CHROME_BIN" >> $GITHUB_ENV
+        echo "CHROMEDRIVER_PATH=$CHROMEDRIVER_PATH" >> $GITHUB_ENV
+    
+    - name: Run Robot Framework Tests
+      run: |
+        python scripts/run_ui_tests.py --framework robot
+      env:
+        ODOO_URL: ${{ secrets.ODOO_URL }}
+        ODOO_DATABASE: ${{ secrets.ODOO_DATABASE }}
+        ODOO_USERNAME: ${{ secrets.ODOO_USERNAME }}
+        ODOO_PASSWORD: ${{ secrets.ODOO_PASSWORD }}
+        HEADLESS: true
+    
+    - name: Upload Robot Framework Reports
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: robot-framework-reports
+        path: reports/ui_test_reports/
+
+  generate-reports:
+    runs-on: ubuntu-latest
+    needs: [ui-tests, unit-tests, robot-framework-tests]
+    if: always()
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python 3.9
+      uses: actions/setup-python@v4
+      with:
+        python-version: 3.9
+    
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Download all artifacts
+      uses: actions/download-artifact@v3
+    
+    - name: Generate Allure Report
+      run: |
+        python scripts/generate_report.py --type allure
+    
+    - name: Generate HTML Report
+      run: |
+        python scripts/generate_report.py --type html
+    
+    - name: Generate Markdown Report
+      run: |
+        python scripts/generate_report.py --type markdown
+    
+    - name: Upload All Reports
+      uses: actions/upload-artifact@v3
+      with:
+        name: all-test-reports
+        path: |
+          reports/
+          allure-report/
+
+  notify:
+    runs-on: ubuntu-latest
+    needs: [ui-tests, unit-tests, robot-framework-tests, generate-reports]
+    if: always()
+    
+    steps:
+    - name: Notify Test Results
+      run: |
+        if [ "${{ needs.ui-tests.result }}" == "success" ] && [ "${{ needs.unit-tests.result }}" == "success" ] && [ "${{ needs.robot-framework-tests.result }}" == "success" ]; then
+          echo "✅ All tests passed!"
+        else
+          echo "❌ Some tests failed!"
+          echo "UI Tests: ${{ needs.ui-tests.result }}"
+          echo "Unit Tests: ${{ needs.unit-tests.result }}"
+          echo "Robot Framework Tests: ${{ needs.robot-framework-tests.result }}"
+        fi
+

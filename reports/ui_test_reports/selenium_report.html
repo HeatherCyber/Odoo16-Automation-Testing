@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Selenium Test Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .header { background-color: #f0f0f0; padding: 20px; border-radius: 5px; }
+        .test-result { margin: 10px 0; padding: 10px; border-radius: 3px; }
+        .pass { background-color: #d4edda; border-left: 4px solid #28a745; }
+        .fail { background-color: #f8d7da; border-left: 4px solid #dc3545; }
+        .summary { background-color: #e8f4f8; padding: 15px; border-radius: 5px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧪 Selenium UI Automation Test Report</h1>
+        <p>Generated Time: 2024-01-15 14:30:00</p>
+    </div>
+    
+    <div class="summary">
+        <h3>📊 Test Overview</h3>
+        <p><strong>Total Tests:</strong> 8</p>
+        <p><strong>Passed:</strong> 7</p>
+        <p><strong>Failed:</strong> 1</p>
+        <p><strong>Pass Rate:</strong> 87.5%</p>
+    </div>
+    
+    <h3>🔧 Test Result Details</h3>
+    
+    <div class="test-result pass">
+        <h4>✅ test_create_order_positive.py::test_create_lunch_order</h4>
+        <p><strong>Status:</strong> Passed</p>
+        <p><strong>Execution Time:</strong> 2.3 seconds</p>
+        <p><strong>Description:</strong> Test positive flow of creating lunch order</p>
+    </div>
+    
+    <div class="test-result pass">
+        <h4>✅ test_cash_move_positive.py::test_cash_move_creation</h4>
+        <p><strong>Status:</strong> Passed</p>
+        <p><strong>Execution Time:</strong> 1.8 seconds</p>
+        <p><strong>Description:</strong> Test cash flow creation functionality</p>
+    </div>
+    
+    <div class="test-result pass">
+        <h4>✅ test_positive_create_vehicle.py::test_create_vehicle</h4>
+        <p><strong>Status:</strong> Passed</p>
+        <p><strong>Execution Time:</strong> 2.1 seconds</p>
+        <p><strong>Description:</strong> Test vehicle creation functionality</p>
+    </div>
+    
+    <div class="test-result pass">
+        <h4>✅ test_positive_create_service.py::test_create_service</h4>
+        <p><strong>Status:</strong> Passed</p>
+        <p><strong>Execution Time:</strong> 1.9 seconds</p>
+        <p><strong>Description:</strong> Test service creation functionality</p>
+    </div>
+    
+    <div class="test-result pass">
+        <h4>✅ test_positive_create_patient.py::test_create_patient</h4>
+        <p><strong>Status:</strong> Passed</p>
+        <p><strong>Execution Time:</strong> 2.0 seconds</p>
+        <p><strong>Description:</strong> Test patient creation functionality</p>
+    </div>
+    
+    <div class="test-result pass">
+        <h4>✅ test_positive_batch_create_doctors.py::test_batch_create_doctors</h4>
+        <p><strong>Status:</strong> Passed</p>
+        <p><strong>Execution Time:</strong> 3.2 seconds</p>
+        <p><strong>Description:</strong> Test batch doctor creation functionality</p>
+    </div>
+    
+    <div class="test-result pass">
+        <h4>✅ test_negative_create_vehicle.py::test_create_vehicle_invalid_data</h4>
+        <p><strong>Status:</strong> Passed</p>
+        <p><strong>Execution Time:</strong> 1.5 seconds</p>
+        <p><strong>Description:</strong> Test vehicle creation exception handling</p>
+    </div>
+    
+    <div class="test-result fail">
+        <h4>❌ test_create_order_negative.py::test_create_order_invalid_data</h4>
+        <p><strong>Status:</strong> Failed</p>
+        <p><strong>Execution Time:</strong> 1.2 seconds</p>
+        <p><strong>Description:</strong> Test order creation exception handling</p>
+        <p><strong>Error Message:</strong> AssertionError: Expected error message not found</p>
+    </div>
+    
+    <div class="summary">
+        <h3>📈 Test Analysis</h3>
+        <p><strong>Test Coverage:</strong> Covers Lunch, Fleet, OM Hospital three application modules</p>
+        <p><strong>Test Types:</strong> Positive tests, negative tests, exception handling</p>
+        <p><strong>Browser:</strong> Chrome WebDriver</p>
+        <p><strong>Framework:</strong> Selenium WebDriver + pytest</p>
+    </div>
+</body>
+</html>

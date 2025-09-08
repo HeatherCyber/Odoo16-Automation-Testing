@@ -1,0 +1,19 @@
+# Odoo 16 Automation Testing Project Dependencies
+
+# ==================== Core Testing Frameworks ====================
+selenium>=4.15.0
+robotframework>=6.1.1
+robotframework-seleniumlibrary>=6.2.0
+
+# ==================== Test Runners ====================
+pytest>=7.4.3
+pytest-html>=4.1.1
+
+# ==================== Web Driver Management ====================
+webdriver-manager>=4.0.1
+
+# ==================== Optional Dependencies ====================
+# Uncomment if you need these features:
+# pytest-cov>=4.1.0          # For code coverage reports
+# requests>=2.31.0            # For HTTP requests in tests
+# faker>=20.1.0               # For test data generation

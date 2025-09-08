@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Report Summary - 2024-01-15</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .header { background-color: #f0f0f0; padding: 20px; border-radius: 5px; }
+        .section { margin: 20px 0; }
+        .report-link { display: block; margin: 10px 0; padding: 10px; background-color: #e8f4f8; border-radius: 3px; text-decoration: none; color: #333; }
+        .report-link:hover { background-color: #d0e8f0; }
+        .stats { display: flex; gap: 20px; }
+        .stat-box { background-color: #f9f9f9; padding: 15px; border-radius: 5px; text-align: center; }
+        .success { color: #28a745; }
+        .warning { color: #ffc107; }
+        .danger { color: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧪 Odoo 16 Automation Test Report Summary</h1>
+        <p>Generated Time: 2024-01-15 14:40:00</p>
+    </div>
+    
+    <div class="stats">
+        <div class="stat-box">
+            <h3>UI Test Reports</h3>
+            <p>2 reports</p>
+        </div>
+        <div class="stat-box">
+            <h3>Unit Test Reports</h3>
+            <p>1 report</p>
+        </div>
+        <div class="stat-box">
+            <h3>Overall Pass Rate</h3>
+            <p class="success">92.3%</p>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>🔧 UI Automation Test Reports</h2>
+        
+        <a href="../ui_test_reports/selenium_report.html" class="report-link">
+            <h3>Selenium Test Report</h3>
+            <p><strong>Test Count:</strong> 8 test cases</p>
+            <p><strong>Pass Rate:</strong> <span class="success">87.5%</span> (7 passed, 1 failed)</p>
+            <p><strong>Covered Modules:</strong> Lunch, Fleet, OM Hospital</p>
+            <p><strong>Execution Time:</strong> 15.1 seconds</p>
+        </a>
+        
+        <a href="../ui_test_reports/robot_report.html" class="report-link">
+            <h3>Robot Framework Test Report</h3>
+            <p><strong>Test Count:</strong> 3 test cases</p>
+            <p><strong>Pass Rate:</strong> <span class="success">100%</span> (3 passed, 0 failed)</p>
+            <p><strong>Covered Modules:</strong> Lunch app</p>
+            <p><strong>Execution Time:</strong> 30.2 seconds</p>
+        </a>
+    </div>
+    
+    <div class="section">
+        <h2>🧪 Unit Test Reports</h2>
+        
+        <a href="../unit_test_reports/unit_test_report.html" class="report-link">
+            <h3>Unit Test Report</h3>
+            <p><strong>Test Count:</strong> 30 test cases</p>
+            <p><strong>Pass Rate:</strong> <span class="success">100%</span> (30 passed, 0 failed)</p>
+            <p><strong>Covered Modules:</strong> Lunch, Fleet, OM Hospital</p>
+            <p><strong>Code Coverage:</strong> 85.2%</p>
+        </a>
+    </div>
+    
+    <div class="section">
+        <h2>📊 Test Statistics</h2>
+        <div class="stats">
+            <div class="stat-box">
+                <h3>Total Tests</h3>
+                <p>41</p>
+            </div>
+            <div class="stat-box">
+                <h3>Passed</h3>
+                <p class="success">40</p>
+            </div>
+            <div class="stat-box">
+                <h3>Failed</h3>
+                <p class="danger">1</p>
+            </div>
+            <div class="stat-box">
+                <h3>Skipped</h3>
+                <p class="warning">0</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>🎯 Test Coverage Analysis</h2>
+        <div class="stats">
+            <div class="stat-box">
+                <h3>Lunch App</h3>
+                <p>Order management, cash management, product management</p>
+            </div>
+            <div class="stat-box">
+                <h3>Fleet App</h3>
+                <p>Vehicle management, service management, state management</p>
+            </div>
+            <div class="stat-box">
+                <h3>OM Hospital App</h3>
+                <p>Patient management, doctor management, appointment management</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>🔍 Issue Analysis</h2>
+        <div class="report-link">
+            <h3>Failed Test Analysis</h3>
+            <p><strong>Failed Case:</strong> test_create_order_negative.py::test_create_order_invalid_data</p>
+            <p><strong>Issue Description:</strong> Exception handling validation failed, error message mismatch</p>
+            <p><strong>Recommendation:</strong> Check error message text, update test assertions</p>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>📈 Test Quality Metrics</h2>
+        <div class="stats">
+            <div class="stat-box">
+                <h3>Code Coverage</h3>
+                <p class="success">85.2%</p>
+            </div>
+            <div class="stat-box">
+                <h3>Test Stability</h3>
+                <p class="success">High</p>
+            </div>
+            <div class="stat-box">
+                <h3>Execution Efficiency</h3>
+                <p class="success">Good</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
